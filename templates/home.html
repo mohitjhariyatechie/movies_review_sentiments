@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IMDB Sentiment Analysis</title>
+    <!-- Link external CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Toggle Switch -->
+    <div class="toggle-container">
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+        <span class="toggle-text">🌙 Dark Mode</span>
+    </div>
+
+    <div class="container">
+        <h1>🎬 Movie Review Sentiment Analysis</h1>
+
+        <!-- Input form -->
+        <form action="/predict" method="POST">
+            <textarea name="review_text" rows="6" placeholder="Type your review here..." required></textarea><br>
+            <button type="submit">Predict Sentiment</button>
+        </form>
+
+        <!-- Show results -->
+        {% if sentiment %}
+            <div class="result">
+                <p><strong>Review:</strong> {{ review }}</p>
+                <p><strong>Sentiment:</strong> {{ sentiment }}</p>
+                <p><strong>Confidence Score:</strong> {{ score }}</p>
+
+                <!-- Confidence bar -->
+                <div class="confidence-bar-container">
+                    <div class="confidence-bar {% if sentiment=='Positive' %}positive{% else %}negative{% endif %}" 
+                         style="width: {{ score * 100 }}%;">
+                        <span class="confidence-label">{{ (score * 100)|round(1) }}%</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- JS for theme toggle -->
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const toggleText = document.querySelector('.toggle-text');
+
+        toggle.addEventListener('change', () => {
+            if (toggle.checked) {
+                body.classList.add('light-mode');
+                toggleText.textContent = '☀️ Light Mode';
+            } else {
+                body.classList.remove('light-mode');
+                toggleText.textContent = '🌙 Dark Mode';
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
